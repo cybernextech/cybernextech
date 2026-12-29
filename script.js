@@ -21,6 +21,8 @@ document.addEventListener(
         initDynamicYear();
         initMemberDialog();
         loadTeamMembers();
+        initVoiceFeatures();
+        initMemberDialog();
     }
 );
 
@@ -412,7 +414,7 @@ function openMemberDialog(member) {
         </div>
     `;
 
-    dialog.showModal();
+    dialog.showModal(); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member); speakMemberIntroduction(member);
 }
 
 /* =================================
@@ -889,4 +891,119 @@ function escapeHTML(value) {
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;")
         .replaceAll("'", "&#039;");
+}
+/* =================================
+   VOICE INTRODUCTION SYSTEM
+================================= */
+
+let welcomeVoicePlayed = false;
+
+function initVoiceFeatures() {
+    if (!("speechSynthesis" in window)) {
+        console.warn("Speech synthesis is not supported.");
+        return;
+    }
+
+    // Create welcome voice button
+    const voiceButton = document.createElement("button");
+
+    voiceButton.id = "welcomeVoiceButton";
+    voiceButton.type = "button";
+    voiceButton.textContent = "🔊 Welcome Voice";
+
+    document.body.appendChild(voiceButton);
+
+    voiceButton.addEventListener("click", function () {
+        speakText(
+            "Welcome to our community, CyberNex_Tech! " +
+            "We create with purpose, build innovative projects, " +
+            "and believe in teamwork, creativity, and technology.",
+            "female"
+        );
+
+        welcomeVoicePlayed = true;
+    });
+
+    // Attempt automatic welcome
+    setTimeout(function () {
+        if (!welcomeVoicePlayed) {
+            speakText(
+                "Welcome to our community, CyberNex_Tech! " +
+                "Defend. Detect. Evolve.",
+                "female"
+            );
+        }
+    }, 1200);
+}
+
+function speakMemberIntroduction(member) {
+    if (!member) return;
+
+    const name = member.name || "Team Member";
+    const role = member.role || "Team Member";
+
+    const gender = getMemberVoiceGender(member);
+
+    const introduction =
+        "Hello! Welcome to CyberNex_Tech. " +
+        "Meet " + name + ". " +
+        name + " is our " + role + ". " +
+        (member.bio || "Together, we build and innovate.") +
+        " Thank you for visiting our community.";
+
+    speakText(introduction, gender);
+}
+
+function getMemberVoiceGender(member) {
+    if (member.gender) {
+        return String(member.gender).toLowerCase();
+    }
+
+    const name = String(member.name || "").toLowerCase();
+
+    if (name.includes("sneha")) {
+        return "female";
+    }
+
+    return "male";
+}
+
+function speakText(message, gender = "female") {
+    if (!("speechSynthesis" in window)) return;
+
+    // Stop previous speech
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(message);
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const englishVoices = voices.filter(function (voice) {
+        return voice.lang.toLowerCase().startsWith("en");
+    });
+
+    let preferredVoice;
+
+    if (gender === "female") {
+        preferredVoice = englishVoices.find(function (voice) {
+            return /female|zira|samantha|susan|karen|google.*female/i
+                .test(voice.name);
+        });
+    } else {
+        preferredVoice = englishVoices.find(function (voice) {
+            return /male|david|mark|daniel|alex|google.*male/i
+                .test(voice.name);
+        });
+    }
+
+    if (preferredVoice) {
+        utterance.voice = preferredVoice;
+    }
+
+    utterance.lang = "en-US";
+    utterance.rate = 0.95;
+    utterance.pitch = gender === "female" ? 1.08 : 0.92;
+    utterance.volume = 1;
+
+    window.speechSynthesis.speak(utterance);
 }
