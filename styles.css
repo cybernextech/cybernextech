@@ -1753,8 +1753,11 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #cyberIntro,
+    #cyberIntro {
+        animation: introDisappear 4s ease forwards !important;
+    }
+
     .intro-logo {
-        animation-duration: 0.5s;
+        animation: none !important;
     }
 }
