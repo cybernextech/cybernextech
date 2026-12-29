@@ -23,6 +23,7 @@ document.addEventListener(
         loadTeamMembers();
         initVoiceFeatures();
         initMemberDialog();
+        initCyberIntro();
     }
 );
 
@@ -1006,4 +1007,64 @@ function speakText(message, gender = "female") {
     utterance.volume = 1;
 
     window.speechSynthesis.speak(utterance);
+}
+/* =================================
+   CYBERNEX TECH LOGO LANDING
+================================= */
+
+function initCyberIntro() {
+    const intro = document.getElementById("cyberIntro");
+    const introLogo = document.querySelector(".intro-logo");
+    const headerLogo = document.querySelector(".brand img");
+
+    if (!intro || !introLogo || !headerLogo) {
+        return;
+    }
+
+    // Respect reduced-motion settings
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        intro.remove();
+        return;
+    }
+
+    // Wait until the 3D spin finishes
+    setTimeout(function () {
+        const start = introLogo.getBoundingClientRect();
+        const target = headerLogo.getBoundingClientRect();
+
+        const startX = start.left + start.width / 2;
+        const startY = start.top + start.height / 2;
+
+        const targetX = target.left + target.width / 2;
+        const targetY = target.top + target.height / 2;
+
+        const moveX = targetX - startX;
+        const moveY = targetY - startY;
+
+        const scale = target.width / start.width;
+
+        introLogo.animate(
+            [
+                {
+                    transform: "rotateY(1080deg) scale(1)"
+                },
+                {
+                    transform:
+                        `translate3d(${moveX}px, ${moveY}px, 0) ` +
+                        `scale(${scale}) rotateY(1080deg)`
+                }
+            ],
+            {
+                duration: 1000,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                fill: "forwards"
+            }
+        );
+
+    }, 3000);
+
+    // Remove the intro after its transition
+    setTimeout(function () {
+        intro.remove();
+    }, 4100);
 }
