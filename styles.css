@@ -1364,3 +1364,78 @@ footer {
         transform: none;
     }
 }
+/* =================================
+   WELCOME VOICE BUTTON
+================================= */
+
+#welcomeVoiceButton {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+
+    padding: 12px 18px;
+
+    color: #00e5ff;
+    background: rgba(2, 12, 28, 0.95);
+
+    border: 1px solid #00e5ff;
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.2);
+
+    transition: 0.3s ease;
+}
+
+#welcomeVoiceButton:hover {
+    transform: translateY(-4px) scale(1.04);
+
+    background: #00e5ff;
+    color: #02060d;
+
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.5);
+}
+
+/* =================================
+   3D TEAM CARD EFFECT
+================================= */
+
+.team-card {
+    transform-style: preserve-3d;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.team-card:hover {
+    transform: perspective(900px)
+        rotateY(4deg)
+        rotateX(3deg)
+        translateY(-8px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 229, 255, 0.16),
+        0 0 18px rgba(0, 229, 255, 0.08);
+}
+
+.team-member-image {
+    transition: transform 0.5s ease;
+}
+
+.team-card:hover .team-member-image {
+    transform: scale(1.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .team-card,
+    .team-member-image,
+    #welcomeVoiceButton {
+        transition: none;
+        transform: none;
+    }
+}
