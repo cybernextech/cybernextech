@@ -1761,3 +1761,13 @@ footer {
         animation: none !important;
     }
 }
+/* DESKTOP MEMBER PHOTO FIX */
+
+@media (min-width: 769px) {
+    .dialog-member-image {
+        object-fit: contain;
+        object-position: center;
+        min-height: 480px;
+        background: #020812;
+    }
+}
