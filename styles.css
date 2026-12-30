@@ -355,28 +355,31 @@ h2 {
 }
 
 .hero h1 {
-    max-width: 790px;
-    margin-top: 30px;
-    font-size: clamp(2.8rem, 6vw, 6rem);
-    line-height: 1.12;
-    letter-spacing: -0.075em;
+    max-width: 720px;
+    margin: 28px 0 24px;
+
+    font-size: clamp(3rem, 5.2vw, 5rem);
+    font-weight: 800;
+
+    line-height: 1.13;
+    letter-spacing: -0.045em;
+
+    color: var(--white);
+}
+
+.hero h1 .outline,
+.hero h1 .gradient {
+    display: block;
+    margin-top: 5px;
 }
 
 .hero h1 .outline {
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(245, 249, 255, 0.8);
+    font-weight: 700;
 }
 
 .hero h1 .gradient {
-    display: block;
-    background:
-        linear-gradient(
-            100deg,
-            #ffffff,
-            #8bd9ff 42%,
-            #00e5ff 72%,
-            #278aff
-        );
+    font-weight: 800;
+}
     color: transparent;
     -webkit-background-clip: text;
     background-clip: text;
